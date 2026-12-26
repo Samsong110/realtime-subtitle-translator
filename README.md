@@ -1,4 +1,12 @@
-# 实时翻译字幕窗
+# Realtime Subtitle Translator — 实时翻译字幕窗
+
+Desktop overlay window for real-time speech recognition and translation subtitles. Captures system audio via WASAPI loopback, transcribes locally with faster-whisper, translates each line, and renders click-through subtitles on screen. Recognition runs fully offline; only the translation request leaves the machine.
+
+**Tech stack:** Python, faster-whisper, pyaudiowpatch (WASAPI loopback), tkinter, Pillow
+
+**Quick start:** Windows 10/11, Python 3.10+; install deps per `启动.bat`, set your translation API key in config, then double-click `启动.bat`.
+
+---
 
 > **一句话**：电脑在放什么，桌面就浮出对应字幕。**主要场景：浏览器里的日语视频 → 日文原文 + 中文字幕。**
 > 识别全程本地（不联网不上传音频），只有翻译一句走一次硅基流动 API。
@@ -116,3 +124,7 @@ A：已内置幻觉过滤（同一片段重复 3 次以上丢弃）。仍有漏�
 - **音频不联网**：识别在本机完成，只有识别出的**日文句子文本**发给硅基流动做翻译。
 - API Key 只在运行时从本地密钥文件读，**不写进本项目任何文件**。
 - 字幕存档只写本地 `产出\字幕\`。
+
+## License
+
+MIT — see [LICENSE](LICENSE).
